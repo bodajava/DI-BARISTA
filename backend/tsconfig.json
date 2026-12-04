@@ -19,5 +19,5 @@
     "noFallthroughCasesInSwitch": true,
     "esModuleInterop": true
   },
-  "exclude": ["node_modules", "dist", "storefront"]
+  "exclude": ["node_modules", "dist", "storefront", "neon.ts"]
 }
