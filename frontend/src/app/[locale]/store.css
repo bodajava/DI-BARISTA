@@ -59,7 +59,8 @@
   --frame-top: 12px;
   --frame-radius: 26px;
   --strip: 30px;
-  --pill-space: 128px;
+  /* room under the hero for the fixed "Now brewing" pill (56px tall, 32px from the bottom) */
+  --pill-space: 96px;
 
   --font-ui: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-text: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -216,7 +217,7 @@
   display: flex;
   flex-direction: column;
   min-height: max(
-    560px,
+    540px,
     min(
       980px,
       calc(100svh - var(--frame-top) - var(--strip) - var(--pill-space))
@@ -369,14 +370,18 @@
    proportions; the canvas is taller than the box (room for the near edge to grow when the
    logo turns) and centred on it. The flat SVG shows until the model is ready. */
 .hero-wordmark[data-logo3d] {
-  margin-block: 10px 12px;
-  padding-block: clamp(6px, 1.6vw, 24px);
+  margin-block: 8px 10px;
+  padding-block: clamp(4px, 0.6vw, 10px);
   pointer-events: none;
 }
 
+/* Full width of the hero. Only on very short screens (under ~700px tall) it gets narrower,
+   so the whole hero (logo + product card) still fits on the first screen without scrolling:
+   the logo's height may use what is left after the header, the card and the gaps (446px + the
+   card photo, 15svh). 7 = the logo's width / height. */
 .logo3d {
   position: relative;
-  width: 100%;
+  width: min(100%, max(260px, calc((85svh - 446px) * 7)));
   aspect-ratio: 393 / 56;
 }
 
@@ -474,16 +479,33 @@
 
 .hero-card-media {
   display: grid;
+  /* the row is the box's own height, so the photo's height: 100% shrinks it to fit */
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   height: 180px;
   margin: 18px 0 14px;
 }
 
 .hero-card-media img {
+  /* height: 100% (not max-height) so the photo shrinks with a shorter box instead of spilling
+     over the title */
+  width: auto;
+  height: 100%;
   max-width: 82%;
-  max-height: 100%;
   object-fit: contain;
   filter: drop-shadow(10px 14px 14px rgb(18 13 10 / 0.28));
+}
+
+/* Shorter screens (most laptops): a more compact product card so the hero fits */
+@media (min-width: 768px) and (max-height: 900px) {
+  .hero-card {
+    min-height: 0;
+  }
+
+  .hero-card-media {
+    height: clamp(80px, 15svh, 180px);
+    margin: 12px 0 10px;
+  }
 }
 
 .hero-card-body {
