@@ -151,7 +151,10 @@ export function bindMarquees() {
 
 /** Entrance for the hero: wordmark rises, product card and pill slide in */
 export function playHeroIntro() {
-  const wordmark = document.querySelector<SVGElement>('.hero-wordmark svg');
+  // The 3D logo rises as one piece (its wrapper), the flat wordmark as its svg
+  const wordmark =
+    document.querySelector<HTMLElement>('.hero-wordmark [data-intro]') ??
+    document.querySelector<SVGElement>('.hero-wordmark svg');
   if (!wordmark || !firstTime(wordmark, 'intro')) return;
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from(wordmark, { yPercent: 70, autoAlpha: 0, duration: 1.6 }, 0.1);

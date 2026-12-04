@@ -27,3 +27,6 @@ backend/uploads/
 # Vercel CLI link
 .vercel/
 **/.vercel/
+
+# 3D logo work files (Blender, renders, frames)
+/3d/

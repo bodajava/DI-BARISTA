@@ -364,6 +364,50 @@
   fill-opacity: 0.6;
 }
 
+/* ---------- 3D logo (Logo3D) ----------
+   The Blender model drawn by three.js on a transparent canvas. The box keeps the logo's
+   proportions; the canvas is taller than the box (room for the near edge to grow when the
+   logo turns) and centred on it. The flat SVG shows until the model is ready. */
+.hero-wordmark[data-logo3d] {
+  margin-block: 10px 12px;
+  padding-block: clamp(6px, 1.6vw, 24px);
+  pointer-events: none;
+}
+
+.logo3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 393 / 56;
+}
+
+.logo3d-flat {
+  position: absolute;
+  inset: 0;
+  width: 92%;
+  height: 100%;
+  margin: auto;
+  object-fit: contain;
+  user-select: none;
+  transition: opacity 0.4s ease;
+}
+
+.logo3d-canvas {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.logo3d[data-ready] .logo3d-canvas {
+  opacity: 1;
+}
+
+.logo3d[data-ready] .logo3d-flat {
+  opacity: 0;
+}
+
 /* ---------- Featured product card ---------- */
 .hero-card-wrap {
   position: relative;
@@ -2203,6 +2247,7 @@ a.page-step:hover {
     [data-reveal],
     [data-reveal-group] > *,
     .hero-wordmark svg,
+    .hero-wordmark [data-intro],
     .hero-card-wrap,
     .site-header
   ) {
