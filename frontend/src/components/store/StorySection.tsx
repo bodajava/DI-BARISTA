@@ -22,7 +22,7 @@ export function StorySection({ locale }: { locale: Locale }) {
       </div>
       <div className="story-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/story/beans-bowls.webp" alt={t.alt} loading="lazy" decoding="async" data-zoom />
+        <img src="/media/story/roasting.webp" alt={t.alt} loading="lazy" decoding="async" data-zoom />
       </div>
     </section>
   );

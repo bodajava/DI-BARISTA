@@ -234,7 +234,7 @@
   height: 100%;
   object-fit: cover;
   z-index: -2;
-  background: var(--c-roast) url("/media/hero/hero-poster.jpg") center / cover
+  background: var(--c-roast) url("/media/brand/brand-poster.jpg") center / cover
     no-repeat;
 }
 
@@ -2158,7 +2158,7 @@ a.page-step:hover {
   align-items: center;
   height: clamp(110px, 11vw, 168px);
   color: var(--on-media);
-  background: var(--c-roast) url("/media/band/beans-poster.webp") center / cover;
+  background: var(--c-roast) url("/media/band/brand-beans-poster.webp") center / cover;
 }
 
 .band-video {

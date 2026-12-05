@@ -247,7 +247,7 @@ const en = {
     title: 'Loved coffee all along',
     body: 'DI BARISTA began with a simple belief: great coffee shouldn’t be complicated. We source specialty Arabica from Ethiopia, Colombia and Guatemala, roast it in small batches and pack it fresh, so every capsule, bag and cezve tastes exactly the way it should.',
     link: 'Shop our coffee',
-    alt: 'Roasted coffee beans in wooden bowls',
+    alt: 'Freshly roasted coffee beans pouring from a small roaster into the cooling tray',
   },
   footer: {
     label: 'Footer',
@@ -622,7 +622,7 @@ const ar: Dictionary = {
     title: 'بنحب القهوة من زمان',
     body: 'دي باريستا بدأت بفكرة بسيطة: القهوة الحلوة مش لازم تكون معقدة. بنختار أرابيكا مختصة من إثيوبيا وكولومبيا وجواتيمالا، ونحمّصها على دفعات صغيرة ونعبّيها طازة، علشان كل كبسولة وكل كيس وكل كنكة تطلع بالطعم اللي المفروض تطلع بيه.',
     link: 'تسوّق قهوتنا',
-    alt: 'حبوب قهوة محمّصة في أطباق خشب',
+    alt: 'بن لسه متحمص بينزل من محمصة صغيرة في صينية التبريد',
   },
   footer: {
     label: 'تذييل الصفحة',

@@ -17,10 +17,10 @@ export function MarqueeBand({ locale }: { locale: Locale }) {
     <section className="band" data-nav="dark" aria-label={t.label}>
       <AmbientVideo
         className="band-video"
-        poster="/media/band/beans-poster.webp"
+        poster="/media/band/brand-beans-poster.webp"
         sources={[
-          { src: '/media/band/beans-960.mp4', media: '(max-width: 767px)' },
-          { src: '/media/band/beans-1600.mp4' },
+          { src: '/media/band/brand-beans-960.mp4', media: '(max-width: 767px)' },
+          { src: '/media/band/brand-beans-1600.mp4' },
         ]}
       />
       <div className="band-shade" aria-hidden="true" />

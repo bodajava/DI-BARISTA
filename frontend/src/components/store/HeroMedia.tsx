@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { createPortal } from 'react-dom';
 import type { Dictionary } from '@/lib/i18n';
 
-const POSTER = '/media/hero/hero-poster.jpg';
+const POSTER = '/media/brand/brand-poster.jpg';
 
 const noopSubscribe = () => () => {};
 /** false on the server and during hydration, true afterwards (portals can't be hydrated) */
@@ -83,11 +83,11 @@ export function HeroMedia({ t }: { t: Dictionary['hero'] }) {
         onPause={() => setPlaying(false)}
       >
         <source
-          src="/media/hero/hero-960.mp4"
+          src="/media/brand/brand-mobile.mp4"
           type="video/mp4"
           media="(max-width: 767px)"
         />
-        <source src="/media/hero/hero-1600.mp4" type="video/mp4" />
+        <source src="/media/brand/brand-1600.mp4" type="video/mp4" />
       </video>
 
       {/* Rendered into <body> so it stays fixed above the smooth-scrolling page */}
