@@ -4354,3 +4354,26 @@ a.page-step:hover {
     animation: none;
   }
 }
+
+/* ---------- Studio product photos (products/<code>/studio-N.webp) ----------
+   Full photos with their own backdrop and shadows (not cut-outs), so they fill their frame
+   edge to edge and need no added padding or drop shadow. */
+.pd-stage img[src*="/studio-"],
+.tile-media img[src*="/studio-"] {
+  padding: 0;
+  object-fit: cover;
+  filter: none;
+}
+
+.pd-thumbs button:has(img[src*="/studio-"]) {
+  padding: 0;
+}
+
+.pd-thumbs img[src*="/studio-"] {
+  object-fit: cover;
+}
+
+.hero-card-media img[src*="/studio-"],
+.explore-thumbs img[src*="/studio-"] {
+  filter: none;
+}
