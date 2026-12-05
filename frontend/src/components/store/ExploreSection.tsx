@@ -21,19 +21,12 @@ export async function ExploreSection({ locale }: { locale: Locale }) {
   const catalog = await getStoreCatalog(locale);
   const ROW_SIZE = 4;
 
-  // Always 4 per row: photographed products of the row first. Category rows top up with the
-  // rest of the same category (brand tile until a photo is uploaded); best sellers top up with
-  // other photographed products, never with a different category under a category label.
+  // Up to 4 per row, photographed products only: a product without a photo is left out
+  // instead of showing a brand tile in its place. Best sellers are ordered by sales.
   const rows = ROWS.map((row) => {
-    const inRow = catalog.filter(row.pick);
-    const picked = [
-      ...inRow.filter((p) => p.hasPhotos),
-      ...inRow.filter((p) => !p.hasPhotos),
-    ];
-    if (row.key === 'bestsellers') {
-      return { ...row, products: [...inRow].sort((a, b) => b.soldCount - a.soldCount).slice(0, ROW_SIZE) };
-    }
-    return { ...row, products: picked.slice(0, ROW_SIZE) };
+    const inRow = catalog.filter((p) => row.pick(p) && p.hasPhotos && p.images[0]);
+    if (row.key === 'bestsellers') inRow.sort((a, b) => b.soldCount - a.soldCount);
+    return { ...row, products: inRow.slice(0, ROW_SIZE) };
   }).filter((row) => row.products.length > 0);
 
   return (
@@ -53,27 +46,19 @@ export async function ExploreSection({ locale }: { locale: Locale }) {
                 <Link href={`/${locale}${row.href}#catalog`} className="explore-row">
                   <span className="explore-row-label">{t.rows[row.key]}</span>
                   <span className="explore-thumbs">
-                    {row.products.map((p) =>
-                      p.hasPhotos && p.images[0] ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          key={p.id}
-                          src={p.images[0]}
-                          alt={p.name}
-                          title={p.name}
-                          width={300}
-                          height={300}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : (
-                        <span key={p.id} className="explore-thumb-placeholder" title={p.name}>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src="/media/brand-mark.png" alt="" width={40} height={40} />
-                          <span className="sr-only">{p.name}</span>
-                        </span>
-                      ),
-                    )}
+                    {row.products.map((p) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={p.id}
+                        src={p.images[0]}
+                        alt={p.name}
+                        title={p.name}
+                        width={300}
+                        height={300}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ))}
                   </span>
                 </Link>
               </li>
