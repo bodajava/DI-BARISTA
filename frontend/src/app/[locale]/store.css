@@ -426,6 +426,14 @@
   align-items: stretch;
 }
 
+/* The hero video has the bags on the right in both languages, so the card stays on the left in Arabic too */
+@media (min-width: 860px) {
+  :root[dir="rtl"] .hero-card-wrap {
+    align-self: flex-end;
+    margin-inline: 0 26px;
+  }
+}
+
 .hero-card-stack {
   width: 8px;
   background: var(--surface-soft);
